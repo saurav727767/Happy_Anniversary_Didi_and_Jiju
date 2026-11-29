@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1st Anniversary Didi & Jiju</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sound / Start Gate (Browser autoplay block na kare isliye) -->
+    <div id="start-overlay" class="start-overlay">
+        <div class="start-card">
+            <p class="start-badge">30.11.2025 • 1st Anniversary</p>
+            <h2>A Special Surprise For Didi & Jiju</h2>
+            <p>Best experience ke saath sound on karke dekhein</p>
+            <button id="start-btn" type="button">🎵 Tap to Start With Music</button>
+        </div>
+    </div>
+
+    <!-- Floating Sound Toggle Button -->
+    <button id="sound-toggle-btn" class="sound-toggle hidden" type="button" aria-label="Toggle Sound">
+        🔊 Sound On
+    </button>
+
+    <!-- Audio Files -->
+    <audio id="intro-bg-audio" src="intro-bg.mp3" loop preload="auto"></audio>
+    <audio id="meet-chime-audio" src="meet-chime.mp3" preload="auto"></audio>
+    <!-- ================= INTRO ANIMATION SCREEN ================= -->
+    <div id="intro-screen">
+        <!-- Rose Flowers & Balloons Collision Canvas -->
+        <canvas id="celebration-canvas"></canvas>
+        <!-- Stage 1 & 2: Jiju & Didi Corners se chal kar milenge + Date Reveal -->
+        <div class="stage" id="stage-meeting">
+            <img src="jiju.jpg" alt="Jiju" class="character boy" id="boy">
+            <img src="didi.jpg" alt="Didi" class="character girl" id="girl">
+            
+            <div class="date-box" id="date-reveal">
+                <h1>30.11.2025</h1>
+                <p>Where Two Paths Became One ❤️</p>
+            </div>
+        </div>
+
+        <!-- Stage 3: Smooth Slide Anniversary Banner -->
+        <div class="stage slide-panel" id="stage-slide">
+            <div class="couple-together">
+                <img src="jiju.jpg" alt="Jiju" class="couple-avatar">
+                <span class="heart-beat">❤️</span>
+                <img src="didi.jpg" alt="Didi" class="couple-avatar">
+            </div>
+            <h2>1 Year of Togetherness</h2>
+            <p class="loading-text">Opening your surprise...</p>
+        </div>
+    </div>
+
+    <!-- ================= MAIN WEBSITE PAGE ================= -->
+    <main id="main-content" class="hidden">
+        
+        <!-- Header Wish -->
+        <header class="hero-section">
+            <div class="hearts">💖 ✨ 💖</div>
+            <h1>Happy 1st Anniversary<br><span>Didi & Jiju!</span></h1>
+            <p class="sub-date">Celebrating 365 Days of Love • Since 30.11.2025</p>
+        </header>
+
+        <!-- Section 1: Google Drive Video -->
+       <section class="card video-section">
+    <h2>🎬 Special</h2>
+    <div class="video-wrapper">
+        <iframe
+            id="anniversary-video"
+            src="https://drive.google.com/file/d/17b5M-5jHKpv6s1Wzqr5QW8Km8gdA1Bmm/preview"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+        <!-- Section 2: Heartfelt Wishes -->
+        <section class="card wish-section">
+            <h2>💌 A Small Note For You Both</h2>
+            <p class="wish-message">
+                "Ek saal pehle 30.11.2025 ko aap dono ki is khoobsurat journey ki shuruat hui thi. 
+                Bhagwan kare aap dono ka pyaar aur saath hamesha aise hi muskurata rahe. 
+                Happy 1st Wedding Anniversary to the best Didi and Jiju!"
+            </p>
+            <p class="sender">- With Love, Saurav Kumar</p>
+        </section>
+
+        <!-- Section 3: 3x3 Photo Sliding Puzzle -->
+        <section class="card puzzle-section">
+            <h2>🧩 Solve This Couple Puzzle</h2>
+            <p class="puzzle-hint">Tiles par click karke Didi & Jiju ki photo poori karein!</p>
+            
+            <div id="puzzle-board"></div>
+            <button id="shuffle-btn" onclick="initPuzzle()">Shuffle Again 🔄</button>
+            
+            <div id="puzzle-win-msg" class="hidden">
+                🎉 Wah! Aapne bilkul sahi joda — bilkul aap dono ki jodi ki tarah! Happy Anniversary! ❤️
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
